@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Admin Dashboard | GOLDEN TOWN</title>
+    <link rel="icon" type="image/gif" href="/assets/logo/Logo.gif" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <style>
+        body { height:100vh; overflow:hidden; background:#06040f; }
+        .admin-sidebar { background:rgba(10,6,25,0.97); border-right:1px solid rgba(255,255,255,0.05); }
+        .main-scroll { overflow-y:auto; height:100vh; }
+        textarea { resize:vertical; min-height:80px; }
+        .cat-section { display:none; }
+        .cat-section.active { display:block; }
+        .rule-card { background:rgba(15,10,30,0.8); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:20px; }
+        .rule-card:hover { border-color:rgba(255,255,255,0.15); }
+        input[type=text], textarea { width:100%; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:8px 12px; color:#fff; font-size:13px; outline:none; transition:border-color .2s; }
+        input[type=text]:focus, textarea:focus { border-color:rgba(99,102,241,0.5); }
+        input[type=text]::placeholder, textarea::placeholder { color:rgba(255,255,255,0.2); }
+        .penalty-input { background:rgba(127,29,29,0.15) !important; border-color:rgba(239,68,68,0.15) !important; color:rgba(252,165,165,0.8) !important; }
+        .penalty-input:focus { border-color:rgba(239,68,68,0.4) !important; }
+        .penalty-input::placeholder { color:rgba(252,165,165,0.2) !important; }
+        .sidebar-nav-btn { width:100%; display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; color:rgba(255,255,255,0.45); font-weight:700; font-size:13px; cursor:pointer; border:none; background:none; text-align:left; transition:all .2s; }
+        .sidebar-nav-btn:hover { color:#fff; background:rgba(255,255,255,0.05); }
+        .sidebar-nav-btn.active { color:#fff; background:rgba(99,102,241,0.2); border:1px solid rgba(99,102,241,0.3); }
+    </style>
+</head>
+<body class="antialiased">
+<div class="holo-grid"></div>
+<div class="flex h-screen">
+
+<!-- SIDEBAR -->
+<aside class="admin-sidebar w-72 shrink-0 flex flex-col h-full overflow-y-auto">
+    <div class="p-5 border-b border-white/5">
+        <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.3);">
+                <i class="ri-shield-keyhole-fill text-xl text-yellow-400"></i>
+            </div>
+            <div>
+                <div class="text-[10px] text-white/25 font-mono uppercase tracking-widest">GOLDEN TOWN</div>
+                <div class="text-lg font-black text-white uppercase">Admin Panel</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 px-3 py-2 rounded-lg" style="background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.2);">
+            <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+            <span class="text-xs text-green-300 font-mono">Đã xác thực</span>
+        </div>
+    </div>
+    
+    <nav class="p-4 flex-grow">
+        <div class="text-[10px] text-white/20 uppercase tracking-widest font-mono mb-3 px-2">QUẢN LÝ LUẬT LỆ</div>
+        <button onclick="switchPage('thanh-pho', this)" class="sidebar-nav-btn active mb-1">
+            <i class="ri-building-line text-blue-400"></i> Luật Thành Phố
+        </button>
+        <button onclick="switchPage('canh-sat', this)" class="sidebar-nav-btn mb-1">
+            <i class="ri-shield-star-line text-blue-500"></i> Luật Cảnh Sát
+        </button>
+        <button onclick="switchPage('bac-si', this)" class="sidebar-nav-btn mb-1">
+            <i class="ri-heart-pulse-line text-pink-400"></i> Luật Bác Sĩ
+        </button>
+        
+        <div class="text-[10px] text-white/20 uppercase tracking-widest font-mono mt-6 mb-3 px-2">LIÊN KẾT</div>
+        <a href="/luat-le/thanh-pho" target="_blank" class="sidebar-nav-btn mb-1">
+            <i class="ri-external-link-line"></i> Xem Trang Luật
+        </a>
+        <a href="/" class="sidebar-nav-btn mb-1">
+            <i class="ri-home-line"></i> Về Trang Chủ
+        </a>
+        <a href="/admin/logout" class="sidebar-nav-btn mt-4" style="color:rgba(248,113,113,0.7);">
+            <i class="ri-logout-box-line"></i> Đăng Xuất
+        </a>
+    </nav>
+    
+    <div class="p-4 border-t border-white/5 text-center">
+        <p class="text-[10px] text-white/15 font-mono">Golden Town Admin v1.0</p>
+    </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="flex-grow main-scroll">
+    <div style="padding:32px; max-width:900px; margin:0 auto;">
+
+        <!-- THANH PHO -->
+        <div id="page-thanh-pho" class="cat-section active">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <div class="text-xs text-white/25 font-mono uppercase tracking-widest mb-1">ĐANG CHỈNH SỬA</div>
+                    <h1 class="text-2xl font-black uppercase text-white tracking-wide flex items-center gap-3">
+                        <i class="ri-building-line text-blue-400"></i> Luật Thành Phố
+                    </h1>
+                </div>
+                <button onclick="savePage('thanh-pho', this)" class="holo-button px-5 py-2.5 text-sm font-bold flex items-center gap-2">
+                    <i class="ri-save-line"></i> Lưu & Xuất Bản
+                </button>
+            </div>
+            <div id="groups-thanh-pho" class="space-y-6"></div>
+            <button onclick="addCategory('thanh-pho')" class="mt-4 w-full py-3.5 border border-dashed border-white/15 rounded-xl text-white/35 hover:text-white hover:border-white/35 transition-all font-mono text-sm flex items-center justify-center gap-2">
+                <i class="ri-add-circle-line text-lg"></i> Thêm Chuyên Mục Mới
+            </button>
+        </div>
+
+        <!-- CANH SAT -->
+        <div id="page-canh-sat" class="cat-section">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <div class="text-xs text-white/25 font-mono uppercase tracking-widest mb-1">ĐANG CHỈNH SỬA</div>
+                    <h1 class="text-2xl font-black uppercase text-white tracking-wide flex items-center gap-3">
+                        <i class="ri-shield-star-line text-blue-500"></i> Luật Cảnh Sát
+                    </h1>
+                </div>
+                <button onclick="savePage('canh-sat', this)" class="holo-button px-5 py-2.5 text-sm font-bold flex items-center gap-2">
+                    <i class="ri-save-line"></i> Lưu & Xuất Bản
+                </button>
+            </div>
+            <div id="groups-canh-sat" class="space-y-6"></div>
+            <button onclick="addCategory('canh-sat')" class="mt-4 w-full py-3.5 border border-dashed border-white/15 rounded-xl text-white/35 hover:text-white hover:border-white/35 transition-all font-mono text-sm flex items-center justify-center gap-2">
+                <i class="ri-add-circle-line text-lg"></i> Thêm Chuyên Mục Mới
+            </button>
+        </div>
+
+        <!-- BAC SI -->
+        <div id="page-bac-si" class="cat-section">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <div class="text-xs text-white/25 font-mono uppercase tracking-widest mb-1">ĐANG CHỈNH SỬA</div>
+                    <h1 class="text-2xl font-black uppercase text-white tracking-wide flex items-center gap-3">
+                        <i class="ri-heart-pulse-line text-pink-400"></i> Luật Bác Sĩ
+                    </h1>
+                </div>
+                <button onclick="savePage('bac-si', this)" class="holo-button px-5 py-2.5 text-sm font-bold flex items-center gap-2">
+                    <i class="ri-save-line"></i> Lưu & Xuất Bản
+                </button>
+            </div>
+            <div id="groups-bac-si" class="space-y-6"></div>
+            <button onclick="addCategory('bac-si')" class="mt-4 w-full py-3.5 border border-dashed border-white/15 rounded-xl text-white/35 hover:text-white hover:border-white/35 transition-all font-mono text-sm flex items-center justify-center gap-2">
+                <i class="ri-add-circle-line text-lg"></i> Thêm Chuyên Mục Mới
+            </button>
+        </div>
+
+    </div>
+</main>
+</div>
+
+<script>
+const DEFAULTS = {
+    'thanh-pho': [
+        { name: 'Luật Chung & RP', groups: [
+            { category: 'Tạo Hình & Danh Tính', icon: 'ri-user-3-line', rules: [
+                { title: 'Giới tính nhân vật', content: 'Nhân vật khởi tạo bắt buộc phải có cùng giới tính với giới tính thật ngoài đời của người chơi.', penalty: '' },
+                { title: 'Ngoại hình quy chuẩn', content: 'Nghiêm cấm sử dụng các mô hình bị lỗi hiển thị hoặc cố tình tạo nhân vật giống hệt NPC trong hệ thống.', penalty: 'Lần 1 nhắc nhở, tái phạm nhận 1 Sẹo' },
+                { title: 'Đặt tên nhân vật', content: 'Cấm sử dụng tên của người nổi tiếng, thương hiệu, chính trị gia, tôn giáo. Tên phải lịch sự, không vi phạm thuần phong mỹ tục.', penalty: 'Lần 1 cảnh cáo & đổi tên, tái phạm nhận 1 Sẹo' },
+            ]},
+            { category: 'Ứng Xử Cộng Đồng & OOC', icon: 'ri-shield-user-line', rules: [
+                { title: 'OOC Toxic', content: 'Nghiêm cấm mọi hành vi xúc phạm, phân biệt vùng miền, thô tục hoặc công kích cá nhân ngoài nhân vật.', penalty: 'Cấm chat / Ban tuỳ mức độ' },
+                { title: 'Metagaming (MG)', content: 'Cấm lấy thông tin ngoài đời thực (Discord, Livestream, OOC chat) để áp dụng vào hành động trong game.', penalty: 'Lần 1 nhắc nhở, tái phạm 1 Sẹo' },
+            ]},
+        ]}
+    ],
+    'canh-sat': [
+        { name: 'Cảnh Sát LSPD', groups: [
+            { category: 'Quy Trình & Nghĩa Vụ', icon: 'ri-shield-star-line', rules: [
+                { title: 'Quy Trình Bắt Giữ', content: 'Cảnh sát phải tuân thủ nghiêm ngặt quy trình làm việc, bắt giữ và luôn đọc quyền Miranda.', penalty: '' },
+                { title: 'Lạm Quyền (Cop Abuse)', content: 'Nghiêm cấm Cảnh sát lạm dụng vũ khí hoặc công quyền để trục lợi cá nhân.', penalty: 'Tước quyền, kỷ luật nội bộ' },
+            ]}
+        ]}
+    ],
+    'bac-si': [
+        { name: 'Bác Sĩ EMS', groups: [
+            { category: 'Quyền Hạn & Nghĩa Vụ EMS', icon: 'ri-heart-pulse-line', rules: [
+                { title: 'Quyền Miễn Trừ & Trung Lập', content: 'Bác sĩ là lực lượng trung lập, được bảo vệ nghiêm ngặt trong mọi tình huống giao tranh.', penalty: '' },
+                { title: 'Bảo Vệ EMS', content: 'Nghiêm cấm cướp bóc, tấn công, bắt cóc hay dùng vũ lực ép buộc Bác sĩ khi họ đang làm nhiệm vụ.', penalty: '1 Sẹo + Tù theo quy định' },
+            ]}
+        ]}
+    ],
+};
+
+let activePage = 'thanh-pho';
+
+function getKey(page) { return 'gt_rules_' + page; }
+
+function getData(page) {
+    const d = localStorage.getItem(getKey(page));
+    if (d) {
+        try {
+            const p = JSON.parse(d);
+            if (Array.isArray(p) && p[0] && p[0].name && p[0].groups) return p;
+        } catch(e) {}
+    }
+    return DEFAULTS[page] || [];
+}
+
+function saveData(page, data) {
+    localStorage.setItem(getKey(page), JSON.stringify(data));
+}
+
+function esc(s) {
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderPage(page) {
+    const container = document.getElementById('groups-' + page);
+    const data = getData(page);
+    container.innerHTML = data.map((cat, ci) => `
+        <div class="mb-8 p-6 rounded-2xl" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05);">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/5">
+                <div class="flex items-center gap-4 w-full">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-white/5 border border-white/10 text-white">
+                        <i class="ri-folder-3-line text-xl"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <span class="text-[10px] text-white/30 font-mono uppercase tracking-widest">CHUYÊN MỤC #${String(ci+1).padStart(2,'0')}</span>
+                        <input type="text" value="${esc(cat.name)}" placeholder="Tên chuyên mục..."
+                            class="block font-black text-xl text-white bg-transparent border-none p-0 outline-none w-full uppercase"
+                            style="border:none; background:none;"
+                            onchange="updateCategory('${page}', ${ci}, 'name', this.value)">
+                    </div>
+                </div>
+                <button onclick="deleteCategory('${page}', ${ci})" class="text-red-400/50 hover:text-red-400 transition-colors shrink-0 p-2 text-sm">
+                    <i class="ri-delete-bin-line"></i> Xóa
+                </button>
+            </div>
+            
+            <div class="space-y-6">
+                ${cat.groups.map((g, gi) => `
+                    <div class="rule-card group/card" id="group-card-${ci}-${gi}">
+                        <div class="flex items-center justify-between mb-4 pb-3" style="border-bottom:1px solid rgba(255,255,255,0.06)">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.2);">
+                                    <i class="${g.icon||'ri-bookmark-line'} text-indigo-400"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] text-white/25 font-mono uppercase">NHÓM #${String(gi+1).padStart(2,'0')}</span>
+                                    <input type="text" value="${esc(g.category)}" placeholder="Tên nhóm luật..."
+                                        class="block font-bold text-sm text-white bg-transparent border-none p-0 outline-none w-full"
+                                        style="border:none; background:none; font-size:14px;"
+                                        onchange="updateGroup('${page}', ${ci}, ${gi}, 'category', this.value)">
+                                </div>
+                            </div>
+                            <button onclick="deleteGroup('${page}', ${ci}, ${gi})" class="text-red-400/30 hover:text-red-400 transition-colors opacity-0 group-hover/card:opacity-100 text-xs font-mono flex items-center gap-1">
+                                <i class="ri-delete-bin-line"></i> Xóa nhóm
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-4 mb-4">
+                            ${g.rules.map((r, ri) => renderRuleRow(page, ci, gi, ri, r)).join('')}
+                        </div>
+                        
+                        <button onclick="addRule('${page}', ${ci}, ${gi})" class="w-full py-2.5 border border-dashed rounded-lg text-white/25 hover:text-white hover:border-white/30 transition-all font-mono text-xs flex items-center justify-center gap-2" style="border-color:rgba(255,255,255,0.08)">
+                            <i class="ri-add-line"></i> Thêm điều luật vào nhóm này
+                        </button>
+                    </div>
+                `).join('')}
+            </div>
+            
+            <button onclick="addGroup('${page}', ${ci})" class="mt-6 w-full py-3 border border-dashed border-white/10 rounded-xl text-white/30 hover:text-white hover:border-white/30 transition-all font-mono text-sm flex items-center justify-center gap-2 bg-black/20">
+                <i class="ri-add-circle-line text-lg"></i> Thêm nhóm luật mới vào chuyên mục này
+            </button>
+        </div>
+    `).join('');
+}
+
+function renderRuleRow(page, ci, gi, ri, r) {
+    return `
+    <div class="rounded-xl p-4 group/rule" style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.05);">
+        <div class="flex items-center justify-between mb-3">
+            <span class="text-[10px] font-mono text-white/25 uppercase">ĐIỀU ${String(ri+1).padStart(2,'0')}</span>
+            <button onclick="deleteRule('${page}', ${ci}, ${gi}, ${ri})" class="text-red-400/30 hover:text-red-400 transition-colors opacity-0 group-hover/rule:opacity-100 text-[11px] font-mono">
+                <i class="ri-delete-bin-line"></i> Xóa
+            </button>
+        </div>
+        <div class="space-y-2">
+            <div>
+                <label class="text-[9px] font-mono text-white/25 uppercase tracking-widest block mb-1">Tiêu đề</label>
+                <input type="text" value="${esc(r.title)}" placeholder="Tên điều luật..."
+                    onchange="updateRule('${page}', ${ci}, ${gi}, ${ri}, 'title', this.value)">
+            </div>
+            <div>
+                <label class="text-[9px] font-mono text-white/25 uppercase tracking-widest block mb-1">Nội dung</label>
+                <textarea rows="2" placeholder="Nội dung chi tiết..." onchange="updateRule('${page}', ${ci}, ${gi}, ${ri}, 'content', this.value)">${esc(r.content)}</textarea>
+            </div>
+            <div>
+                <label class="text-[9px] font-mono uppercase tracking-widest block mb-1" style="color:rgba(248,113,113,0.4)">⚠ Hình phạt (bỏ trống nếu không)</label>
+                <input type="text" class="penalty-input" value="${esc(r.penalty||'')}" placeholder="VD: Lần 1 nhắc nhở, tái phạm 1 Sẹo..."
+                    onchange="updateRule('${page}', ${ci}, ${gi}, ${ri}, 'penalty', this.value)">
+            </div>
+        </div>
+    </div>
+    `;
+}
+
+function updateCategory(page, ci, field, value) {
+    const d = getData(page); d[ci][field] = value; saveData(page, d);
+}
+
+function updateGroup(page, ci, gi, field, value) {
+    const d = getData(page); d[ci].groups[gi][field] = value; saveData(page, d);
+}
+
+function updateRule(page, ci, gi, ri, field, value) {
+    const d = getData(page); d[ci].groups[gi].rules[ri][field] = value; saveData(page, d);
+}
+
+function deleteCategory(page, ci) {
+    if (!confirm('Xóa toàn bộ CHUYÊN MỤC này cùng tất cả nhóm bên trong?')) return;
+    const d = getData(page); d.splice(ci, 1); saveData(page, d); renderPage(page);
+}
+
+function deleteGroup(page, ci, gi) {
+    if (!confirm('Xóa toàn bộ nhóm luật này?')) return;
+    const d = getData(page); d[ci].groups.splice(gi, 1); saveData(page, d); renderPage(page);
+}
+
+function deleteRule(page, ci, gi, ri) {
+    if (!confirm('Xóa điều luật này?')) return;
+    const d = getData(page); d[ci].groups[gi].rules.splice(ri, 1); saveData(page, d); renderPage(page);
+}
+
+function addCategory(page) {
+    const d = getData(page);
+    d.push({ name: 'Chuyên Mục Mới', groups: [
+        { category: 'Nhóm Luật Mới', icon: 'ri-bookmark-line', rules: [
+            { title: 'Điều luật mới', content: 'Nhập nội dung điều luật...', penalty: '' }
+        ]}
+    ]});
+    saveData(page, d); renderPage(page);
+}
+
+function addGroup(page, ci) {
+    const d = getData(page);
+    d[ci].groups.push({ category: 'Nhóm Luật Mới', icon: 'ri-bookmark-line', rules: [
+        { title: 'Điều luật mới', content: 'Nhập nội dung điều luật...', penalty: '' }
+    ]});
+    saveData(page, d); renderPage(page);
+}
+
+function addRule(page, ci, gi) {
+    const d = getData(page);
+    d[ci].groups[gi].rules.push({ title: 'Điều luật mới', content: 'Nhập nội dung điều luật...', penalty: '' });
+    saveData(page, d); renderPage(page);
+}
+
+function savePage(page, btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="ri-check-line"></i> Đã Lưu!';
+    setTimeout(() => btn.innerHTML = orig, 2000);
+    const toast = document.createElement('div');
+    toast.className = 'fixed bottom-6 right-6 z-50 font-mono text-sm px-5 py-3 rounded-xl flex items-center gap-2 shadow-xl backdrop-blur-xl';
+    toast.style.cssText = 'background:rgba(16,66,27,0.9); border:1px solid rgba(34,197,94,0.3); color:#86efac;';
+    toast.innerHTML = '<i class="ri-checkbox-circle-fill text-xl"></i> Đã lưu và xuất bản!';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+function switchPage(page, btn) {
+    activePage = page;
+    document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('.sidebar-nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+// Init
+['thanh-pho','canh-sat','bac-si'].forEach(p => {
+    // Ensure defaults exist in localStorage
+    if (!localStorage.getItem('gt_rules_' + p)) {
+        localStorage.setItem('gt_rules_' + p, JSON.stringify(DEFAULTS[p]));
+    }
+    renderPage(p);
+});
+</script>
+</body>
+</html>

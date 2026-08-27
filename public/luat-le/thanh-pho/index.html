@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luật Thành Phố | GOLDEN TOWN RP</title>
+  <link rel="icon" type="image/gif" href="/assets/logo/Logo.gif" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    /* Hide scrollbar for category list */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+    }
+
+    .toc-item.active .toc-num {
+      color: #60a5fa !important;
+    }
+
+    .toc-item.active .toc-lbl {
+      color: #ffffff !important;
+    }
+  </style>
+</head>
+
+<body class="antialiased bg-[#0f0a1e]">
+  <div class="holo-grid"></div>
+
+  <header class="fixed top-0 left-0 w-full z-40 transition-all duration-500" data-nav="true">
+    <div class="holo-glass">
+      <div class="container mx-auto px-6 py-3 relative z-10">
+        <div class="flex items-center justify-between">
+          <a class="text-2xl font-black relative group flex items-center space-x-3 shrink-0" href="/">
+            <img alt="GOLDEN TOWN Logo" class="w-12 h-12 object-contain" src="/assets/logo/Logo.gif" />
+            <span class="relative z-10 uppercase tracking-wider font-extrabold text-xl">
+              <span class="text-[#a87803]">GOLDEN</span> <span class="text-white">TOWN</span>
+            </span>
+          </a>
+          <nav class="hidden lg:flex items-center nav-pill">
+            <a href="/" class="nav-pill-link active">Trang Chủ</a>
+            <a href="/#about" class="nav-pill-link">Giới Thiệu</a>
+            <a href="/#team" class="nav-pill-link">Ban Quản Trị</a>
+            <!-- Dropdown Luật Lệ -->
+            <div class="relative group">
+              <button class="nav-pill-link flex items-center gap-1 cursor-pointer">
+                Luật Lệ <i class="ri-arrow-down-s-line text-white/50 group-hover:text-white transition-colors"></i>
+              </button>
+              <div
+                class="absolute top-full left-0 mt-2 w-60 bg-[#0f0a1e]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)] transform translate-y-2 group-hover:translate-y-0">
+                <a href="/luat-le/thanh-pho"
+                  class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                  <i class="ri-building-line text-lg text-blue-400"></i> Luật Thành Phố
+                </a>
+                <a href="/luat-le/canh-sat"
+                  class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                  <i class="ri-shield-star-line text-lg text-blue-500"></i> Luật Cảnh Sát
+                </a>
+                <a href="/luat-le/bac-si"
+                  class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                  <i class="ri-heart-pulse-line text-lg text-pink-400"></i> Luật Bác Sĩ
+                </a>
+              </div>
+            </div>
+            <a href="/ban-nganh" class="nav-pill-link">Ban Ngành</a>
+            <!-- <a href="/gia-toc" class="nav-pill-link">Gia Tộc</a> -->
+            <a href="/vinh-danh" class="nav-pill-link">Vinh Danh</a>
+            <a href="/ao-top-top" class="nav-pill-link flex items-center gap-1.5"><i
+                class="ri-clapperboard-line text-sm text-pink-400"></i><span>Áo Top Top</span></a>
+          </nav>
+          <div class="hidden lg:flex items-center shrink-0">
+            <a href="https://discord.gg/ncrfJ5Qpge" target="_blank" class="discord-btn text-sm">
+              <span class="discord-btn-dot"></span> THAM GIA DISCORD
+            </a>
+          </div>
+          <button class="lg:hidden mobile-menu-btn holo-button-outline p-2.5 rounded-xl border border-white/10">
+            <i class="ri-menu-line text-2xl text-gold"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu-drawer">
+    <button class="mobile-menu-close absolute top-6 right-6 text-white text-3xl"><i class="ri-close-line"></i></button>
+    <div class="space-y-6 text-center">
+      <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/">Trang Chủ</a>
+      <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/#about">Giới Thiệu</a>
+      <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/#team">Ban Quản Trị</a>
+
+      <div class="py-2 space-y-3">
+        <div class="text-xs font-bold text-white/30 uppercase tracking-[0.3em]">LUẬT LỆ</div>
+        <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/thanh-pho">Luật Thành Phố</a>
+        <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/canh-sat">Luật Cảnh Sát</a>
+        <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/bac-si">Luật Bác Sĩ</a>
+      </div>
+      <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/ban-nganh">Ban Ngành</a>
+      <!-- <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/gia-toc">Gia Tộc</a> -->
+      <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/vinh-danh">Vinh Danh</a>
+      <a class="mobile-nav-link block text-2xl font-bold text-pink-400" href="/ao-top-top">
+        <i class="ri-clapperboard-line mr-2"></i>Áo Top Top
+      </a>
+    </div>
+  </div>
+
+  <main class="relative z-30 pt-28 pb-12 min-h-screen">
+    <div class="container mx-auto px-4 lg:px-8 max-w-[1600px] flex flex-col lg:flex-row gap-6">
+
+      <!-- LEFT SIDEBAR: NHÓM LUẬT -->
+      <div class="w-full lg:w-[320px] shrink-0 flex flex-col gap-4 sticky top-28 self-start">
+        <!-- Group Title -->
+        <div class="holo-card p-4 rounded-xl flex items-center gap-4 bg-slate-950/80 border border-white/5">
+          <div class="w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 shrink-0">
+            <i class="ri-book-2-line text-2xl text-white/70"></i>
+          </div>
+          <div>
+            <div class="text-[10px] text-white/40 uppercase tracking-widest font-mono font-bold">BỘ LUẬT GOLDEN TOWN
+            </div>
+            <div class="text-lg font-black uppercase text-white tracking-wide">NHÓM LUẬT</div>
+          </div>
+        </div>
+
+        <!-- Category List -->
+        <div
+          class="holo-card p-2 rounded-xl flex-grow bg-slate-950/60 border border-white/5 overflow-y-auto custom-scrollbar"
+          style="max-height: calc(100vh - 200px);">
+
+          <button id="cat-all" onclick="selectGroup(null)"
+            class="rule-category-btn active w-full flex items-center justify-between px-4 py-3 bg-gradient-to-r from-blue-600/30 to-purple-600/30 rounded-lg border border-white/10 text-white mb-2 transition-all">
+            <div class="flex items-center gap-3">
+              <i class="ri-apps-2-fill text-lg text-blue-400"></i>
+              <span class="text-sm font-bold uppercase tracking-wide">Tất cả nhóm luật</span>
+            </div>
+            <span id="badge-all" class="text-xs font-mono bg-white/10 px-2 py-0.5 rounded-full">0</span>
+          </button>
+
+          <div id="cat-list"></div>
+        </div>
+      </div>
+
+      <!-- MIDDLE COLUMN: CONTENT -->
+      <div class="flex-grow flex flex-col gap-4">
+        <!-- Header / Search -->
+        <div
+          class="holo-card p-5 rounded-xl bg-slate-950/80 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div id="center-eyebrow" class="text-[10px] text-white/40 uppercase tracking-widest font-mono font-bold">
+              DANH MỤC TỔNG HỢP</div>
+            <div id="center-title" class="text-2xl font-black uppercase text-white tracking-wide">LUẬT THÀNH PHỐ</div>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <i class="ri-search-line absolute left-3 top-1/2 -translate-y-1/2 text-white/30"></i>
+            <input id="search-input" type="text" placeholder="Tìm kiếm luật..."
+              class="w-full bg-black/40 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-blue-500/50 transition-colors font-mono">
+          </div>
+        </div>
+
+        <!-- Rules Content Container -->
+        <div id="rules-output" class="flex flex-col gap-8 flex-grow">
+          <!-- Cards will be injected here -->
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR: MỤC LỤC -->
+      <div class="w-full lg:w-[280px] shrink-0 flex flex-col gap-4 hidden lg:flex sticky top-28 self-start">
+        <div class="holo-card p-5 rounded-xl bg-slate-950/80 border border-white/5 h-full"
+          style="max-height: calc(100vh - 120px); overflow-y: auto;">
+          <div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/10 sticky top-0 bg-slate-950/90 z-10">
+            <div class="w-8 h-8 rounded border border-white/10 bg-white/5 flex items-center justify-center shrink-0">
+              <i class="ri-list-check-2 text-white/50"></i>
+            </div>
+            <div>
+              <div class="text-[9px] text-white/30 uppercase tracking-widest font-mono">TRONG NHÓM HIỆN TẠI</div>
+              <div class="text-base font-black uppercase text-white tracking-wide">MỤC LỤC</div>
+            </div>
+          </div>
+
+          <ul class="space-y-4" id="toc-list">
+            <!-- TOC injected here -->
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="py-12 bg-slate-950 border-t border-white/5 text-center relative z-30">
+    <p class="text-white/50 text-sm">© 2026 Golden Town RP. All Rights Reserved.</p>
+  </footer>
+
+  <script src="/js/particles.js"></script>
+  <script src="/js/cursor.js"></script>
+  <script src="/js/animations.js"></script>
+  <script src="/js/main.js"></script>
+
+  <script>
+    const LS_KEY = 'gt_rules_thanh-pho';
+    const DEFAULTS = [
+      {
+        name: 'Luật Chung & RP', groups: [
+          {
+            category: 'Tạo Hình & Danh Tính', icon: 'ri-user-3-line', rules: [
+              { title: 'Giới tính nhân vật', content: 'Nhân vật khởi tạo bắt buộc phải có cùng giới tính với giới tính thật ngoài đời của người chơi.', penalty: '' },
+              { title: 'Ngoại hình quy chuẩn', content: 'Nghiêm cấm sử dụng các mô hình bị lỗi hiển thị hoặc cố tình tạo nhân vật giống hệt NPC trong hệ thống.', penalty: 'Lần 1 nhắc nhở, tái phạm nhận 1 Sẹo' },
+              { title: 'Đặt tên nhân vật', content: 'Cấm sử dụng tên của người nổi tiếng, thương hiệu, chính trị gia, tôn giáo. Tên phải lịch sự, không vi phạm thuần phong mỹ tục.', penalty: 'Lần 1 cảnh cáo & đổi tên, tái phạm nhận 1 Sẹo' },
+            ]
+          },
+          {
+            category: 'Ứng Xử Cộng Đồng & OOC', icon: 'ri-message-3-line', rules: [
+              { title: 'Văn hóa giao tiếp:', content: 'Tuyệt đối nghiêm cấm các hành vi phỉ báng, xúc phạm cá nhân, kỳ thị vùng miền, giới tính ở kênh OOC.', penalty: 'Nhận 1 Sẹo tức thì' },
+              { title: 'Ngôn từ và hành vi thô tục:', content: 'Hạn chế các hành vi thô bỉ, khiếm nhã.', penalty: 'Lần 1 nhắc nhở, tái phạm nhận 1 Sẹo' },
+            ]
+          }
+        ]
+      },
+      {
+        name: 'Luật Tương Tác', groups: [
+          {
+            category: 'Luật Nhập Vai Cốt Lõi', icon: 'ri-gamepad-line', rules: [
+              { title: 'Nhập vai thực tế (Roleplay):', content: 'Người chơi điều khiển nhân vật nhập vai, hành động và lời nói phải tuân thủ logic xã hội thực tế ngoài đời.', penalty: '' },
+              { title: 'Metagaming (MG):', content: 'Nghiêm cấm việc áp dụng thông tin biết được qua kênh OOC vào hành động của nhân vật IC trong game.', penalty: 'Nhận 1 Sẹo' },
+            ]
+          }
+        ]
+      }
+    ];
+
+    let allData = [], activeGroup = null; // null = show all
+
+    function load() {
+      const d = localStorage.getItem(LS_KEY);
+      if (d) { try { const p = JSON.parse(d); if (Array.isArray(p) && p[0] && p[0].name && p[0].groups) { allData = p; return; } } catch (e) { } }
+      allData = DEFAULTS;
+      localStorage.setItem(LS_KEY, JSON.stringify(allData));
+    }
+
+    function renderLeft() {
+      let totalGroups = 0;
+      allData.forEach(cat => {
+        totalGroups += cat.groups.length;
+      });
+      document.getElementById('badge-all').textContent = totalGroups;
+
+      const catAll = document.getElementById('cat-all');
+      if (activeGroup === null) {
+        catAll.className = "rule-category-btn active w-full flex items-center justify-between px-4 py-3 bg-gradient-to-r from-blue-600/30 to-purple-600/30 rounded-lg border border-white/10 text-white mb-2 transition-all";
+        catAll.querySelector('i').className = "ri-apps-2-fill text-lg text-blue-400";
+        catAll.querySelector('.text-xs').className = "text-xs font-mono bg-white/10 px-2 py-0.5 rounded-full";
+      } else {
+        catAll.className = "rule-category-btn w-full flex items-center justify-between px-4 py-3 rounded-lg text-white/50 hover:bg-white/5 hover:text-white transition-all mb-1 group";
+        catAll.querySelector('i').className = "ri-apps-2-fill text-lg group-hover:text-blue-400 transition-colors opacity-50 group-hover:opacity-100";
+        catAll.querySelector('.text-xs').className = "text-xs font-mono bg-white/5 px-2 py-0.5 rounded-full";
+      }
+
+      document.getElementById('cat-list').innerHTML = allData.map((cat, i) => {
+        const isActive = activeGroup === i;
+        let firstIcon = 'ri-shield-user-fill';
+        if (cat.groups.length > 0 && cat.groups[0].icon) {
+          firstIcon = cat.groups[0].icon;
+        }
+
+        return `
+            <button onclick="selectGroup(${i})" class="rule-category-btn ${isActive ? 'active w-full flex items-center justify-between px-4 py-3 bg-gradient-to-r from-blue-600/30 to-purple-600/30 rounded-lg border border-white/10 text-white mb-2 transition-all' : 'w-full flex items-center justify-between px-4 py-3 rounded-lg text-white/50 hover:bg-white/5 hover:text-white transition-all mb-1 group'}">
+                <div class="flex items-center gap-3">
+                    <i class="${firstIcon} text-lg ${isActive ? 'text-blue-400' : 'group-hover:text-blue-400 transition-colors opacity-50 group-hover:opacity-100'}"></i>
+                    <span class="text-sm font-bold uppercase tracking-wide truncate max-w-[180px] text-left">${cat.name}</span>
+                </div>
+                <span class="text-xs font-mono ${isActive ? 'bg-white/10' : 'bg-white/5'} px-2 py-0.5 rounded-full shrink-0">${cat.groups.length}</span>
+            </button>
+          `;
+      }).join('');
+    }
+
+    function renderTOC(groups) {
+      if (!groups || !groups.length) { document.getElementById('toc-list').innerHTML = ''; return; }
+
+      document.getElementById('toc-list').innerHTML = groups.map((g, i) => `
+        <li>
+            <a href="#card-${i}" onclick="scrollToCard(${i}); return false;" class="flex items-center gap-3 group toc-item">
+                <span class="text-xs font-mono font-bold text-white/30 group-hover:text-blue-400 transition-colors toc-num">${String(i + 1).padStart(2, '0')}</span>
+                <span class="text-xs font-bold uppercase text-white/40 group-hover:text-white transition-colors toc-lbl line-clamp-2">${g.category}</span>
+            </a>
+        </li>
+      `).join('');
+    }
+
+    function renderCenter() {
+      const title = document.getElementById('center-title');
+      const eyebrow = document.getElementById('center-eyebrow');
+
+      let groupsToRender = [];
+      if (activeGroup === null) {
+        title.textContent = 'LUẬT THÀNH PHỐ';
+        eyebrow.textContent = 'DANH MỤC TỔNG HỢP';
+        allData.forEach(cat => cat.groups.forEach(g => groupsToRender.push(g)));
+      } else {
+        const cat = allData[activeGroup];
+        title.textContent = cat.name;
+        eyebrow.textContent = 'CHUYÊN MỤC #' + String(activeGroup + 1).padStart(2, '0');
+        groupsToRender = cat.groups;
+      }
+
+      document.getElementById('rules-output').innerHTML = groupsToRender.map((g, gi) => `
+        <div class="rule-group-card holo-card p-6 sm:p-8 rounded-xl bg-[#0f0a1e]/80 border border-blue-500/20 flex-grow relative overflow-hidden" id="card-${gi}">
+            <!-- Corner dots -->
+            <div class="absolute top-2 left-2 w-1.5 h-1.5 rounded-full bg-blue-500/50"></div>
+            <div class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-blue-500/50"></div>
+            <div class="absolute bottom-2 left-2 w-1.5 h-1.5 rounded-full bg-blue-500/50"></div>
+            <div class="absolute bottom-2 right-2 w-1.5 h-1.5 rounded-full bg-blue-500/50"></div>
+
+            <!-- Category Title -->
+            <div class="flex items-center gap-4 mb-8 pb-4 border-b border-white/10">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600/30 to-purple-600/30 flex items-center justify-center border border-white/10">
+                    <i class="${g.icon || 'ri-apps-2-fill'} text-2xl text-blue-400"></i>
+                </div>
+                <div>
+                    <div class="text-xs text-white/40 uppercase tracking-widest font-mono">NHÓM #${String(gi + 1).padStart(2, '0')}</div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 uppercase tracking-wide">${g.category}</h2>
+                </div>
+            </div>
+
+            <!-- Rule Items List -->
+            <div class="space-y-8">
+                ${g.rules.map((r, ri) => `
+                <div class="rule-item" id="rule-${gi}-${ri}">
+                    <div class="flex gap-4">
+                        <div class="mt-1">
+                            <i class="ri-checkbox-circle-line text-blue-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2 rule-title">${r.title}</h3>
+                            <p class="text-white/70 text-sm leading-relaxed mb-3 rule-content">${r.content}</p>
+                            ${r.penalty ? `
+                            <div class="bg-red-950/30 border border-red-500/20 rounded-lg p-3 inline-block">
+                                <p class="text-red-300 text-sm font-mono italic">${r.penalty}</p>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                </div>
+                `).join('')}
+            </div>
+        </div>
+      `).join('');
+
+      renderTOC(groupsToRender);
+      setupSpy(groupsToRender);
+    }
+
+    function scrollToCard(gi) {
+      const el = document.getElementById('card-' + gi);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 100;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+
+    function scrollToRule(gi, ri) {
+      const el = document.getElementById('rule-' + gi + '-' + ri);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 140;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+
+    let spyActive = false;
+    function setupSpy(groups) {
+      window.removeEventListener('scroll', onSpyWrapper);
+      onSpyWrapper = () => onSpy(groups);
+      window.addEventListener('scroll', onSpyWrapper);
+      onSpyWrapper(); // init
+    }
+    let onSpyWrapper = () => { };
+
+    function onSpy(groups) {
+      const cards = document.querySelectorAll('.rule-group-card');
+      let activeIdx = 0;
+      cards.forEach((el, i) => {
+        if (el.getBoundingClientRect().top <= 160) activeIdx = i;
+      });
+      document.querySelectorAll('.toc-item').forEach((t, i) => t.classList.toggle('active', i === activeIdx));
+    }
+
+    function selectGroup(idx) {
+      activeGroup = idx;
+      renderLeft();
+      renderCenter();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('search-input').addEventListener('input', function () {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('.rule-group-card').forEach(grp => {
+        let vis = false;
+        grp.querySelectorAll('.rule-item').forEach(item => {
+          const title = item.querySelector('.rule-title').textContent.toLowerCase();
+          const content = item.querySelector('.rule-content').textContent.toLowerCase();
+          const show = !q || title.includes(q) || content.includes(q);
+          item.style.display = show ? '' : 'none';
+          if (show) vis = true;
+        });
+        grp.style.display = (!q || vis) ? '' : 'none';
+      });
+    });
+
+    load();
+    renderLeft();
+    renderCenter();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,686 @@
+/* ============================================================
+   GOLDEN TOWN — DESIGN SYSTEM & GOLDEN TOWN STYLE STYLESHEET
+   ============================================================ */
+
+:root {
+    --bg-darker: #090712;
+    --bg-dark: #120e24;
+    --bg-card: rgba(22, 17, 42, 0.65);
+    --bg-glass: rgba(18, 14, 36, 0.75);
+    --border-glass: rgba(255, 255, 255, 0.08);
+
+    /* Brand Accent Colors */
+    --gold-primary: #e5ad58;
+    --gold-glow: rgba(229, 173, 88, 0.35);
+    --blue-primary: #96d2ff;
+    --blue-glow: rgba(150, 210, 255, 0.35);
+    --purple-primary: #b497ff;
+    --purple-glow: rgba(180, 151, 255, 0.35);
+    --mint-primary: #7edcb4;
+    --pink-accent: #ff75c3;
+
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --cursor-x: -100px;
+    --cursor-y: -100px;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-darker);
+    color: #ffffff;
+}
+
+body {
+    background-color: var(--bg-darker);
+    color: #ffffff;
+    line-height: 1.6;
+    position: relative;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Grid & Ambient Background */
+.holo-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.7;
+}
+
+/* Header & Glass Navbar */
+header[data-nav="true"] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    transition: all 0.4s ease;
+}
+
+header.scrolled {
+    background-color: rgba(9, 7, 18, 0.88);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid rgba(229, 173, 88, 0.2);
+}
+
+.holo-glass {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: var(--bg-glass);
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.nav-pill {
+    background: rgba(148, 163, 184, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    padding: 6px;
+    gap: 4px;
+}
+
+.nav-pill-link {
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-pill-link:hover,
+.nav-pill-link.active {
+    color: #ffffff;
+    background: rgba(229, 173, 88, 0.25);
+    border-color: rgba(229, 173, 88, 0.4);
+    box-shadow: 0 0 12px rgba(229, 173, 88, 0.2);
+}
+
+/* Buttons */
+.discord-btn {
+    background: #2b0e14;
+    color: #ffffff;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 12px;
+    border: 1px solid #be123c;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    gap: 8px;
+}
+
+.discord-btn:hover {
+    background: #3f151e;
+    box-shadow: 0 0 15px rgba(190, 18, 60, 0.4);
+}
+
+.discord-btn-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #f43f5e;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #f43f5e;
+}
+
+.holo-button {
+    background: linear-gradient(135deg, var(--gold-primary), #d49336);
+    color: #0b0817;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 0 20px var(--gold-glow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.holo-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(229, 173, 88, 0.6);
+    color: #000000;
+}
+
+.holo-button-outline {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid var(--gold-primary);
+    color: var(--gold-primary);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.holo-button-outline:hover {
+    background: var(--gold-primary);
+    color: #090712;
+    box-shadow: 0 0 25px var(--gold-glow);
+}
+
+.holo-button-primary {
+    background: linear-gradient(135deg, #418bf9, #2b6cb0);
+    color: #ffffff;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 12px;
+    border: 1px solid rgba(150, 210, 255, 0.4);
+    box-shadow: 0 0 20px rgba(65, 139, 249, 0.4);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.holo-button-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(65, 139, 249, 0.7);
+}
+
+/* Cards & 3D Tilt */
+.holo-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.holo-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.06), transparent 40%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.holo-card:hover {
+    border-color: rgba(229, 173, 88, 0.35);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(229, 173, 88, 0.15);
+}
+
+.holo-card-gold {
+    border-color: rgba(229, 173, 88, 0.2);
+}
+
+.holo-card-gold:hover {
+    border-color: rgba(229, 173, 88, 0.5);
+    box-shadow: 0 0 30px var(--gold-glow);
+}
+
+.holo-card-blue {
+    border-color: rgba(150, 210, 255, 0.2);
+}
+
+.holo-card-blue:hover {
+    border-color: rgba(150, 210, 255, 0.5);
+    box-shadow: 0 0 30px var(--blue-glow);
+}
+
+.holo-card-purple {
+    border-color: rgba(180, 151, 255, 0.2);
+}
+
+.holo-card-purple:hover {
+    border-color: rgba(180, 151, 255, 0.5);
+    box-shadow: 0 0 30px var(--purple-glow);
+}
+
+.holo-card-mint {
+    border-color: rgba(126, 220, 180, 0.2);
+}
+
+.holo-card-mint:hover {
+    border-color: rgba(126, 220, 180, 0.5);
+    box-shadow: 0 0 30px rgba(126, 220, 180, 0.35);
+}
+
+.shimmer-effect {
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+    transition: left 0.8s ease;
+}
+
+.holo-card:hover .shimmer-effect {
+    left: 150%;
+}
+
+/* Custom Animated Cursor */
+.custom-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background-color: var(--gold-primary);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out;
+    box-shadow: 0 0 10px var(--gold-primary);
+}
+
+.custom-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(229, 173, 88, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body.cursor-hover .custom-cursor-ring {
+    width: 55px;
+    height: 55px;
+    border-color: var(--gold-primary);
+    background-color: rgba(229, 173, 88, 0.1);
+}
+
+@media (pointer: coarse),
+(max-width: 1024px) {
+
+    .custom-cursor-dot,
+    .custom-cursor-ring {
+        display: none !important;
+    }
+}
+
+/* Canvas Particle Container */
+#particles-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Typography & Hero Highlights */
+.holo-text {
+    background: linear-gradient(135deg, #ffffff 30%, var(--gold-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-gold {
+    color: var(--gold-primary);
+}
+
+.text-blue {
+    color: var(--blue-primary);
+}
+
+.text-purple {
+    color: var(--purple-primary);
+}
+
+.text-mint {
+    color: var(--mint-primary);
+}
+
+/* Scroll Reveal Classes */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+    filter: blur(4px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal-item.revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* Toast System */
+.gt-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(18, 14, 36, 0.95);
+    border: 1px solid var(--gold-primary);
+    color: #ffffff;
+    padding: 14px 24px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px var(--gold-glow);
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gt-toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Team Infinite Slider */
+.infinite-slider-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.infinite-slider-track {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    animation: scrollTrack 35s linear infinite;
+}
+
+.infinite-slider-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scrollTrack {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Accordion Component */
+.accordion-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.accordion-item:hover {
+    border-color: rgba(229, 173, 88, 0.3);
+}
+
+.accordion-header {
+    padding: 18px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    padding: 0 24px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 500px;
+    padding: 12px 24px 24px 24px;
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(180deg);
+    color: var(--gold-primary);
+}
+
+/* Mobile Menu Overlay */
+.mobile-menu-drawer {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 7, 18, 0.96);
+    backdrop-filter: blur(20px);
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-drawer.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Page Transition */
+.page-transition-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-darker);
+    z-index: 100000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.page-transition-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.team-lobby-card.featured-card {
+    transform-origin: bottom center;
+    align-self: flex-end;
+}
+
+/* Typewriter Animation */
+.typewriter-cursor::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    color: var(--gold-primary);
+    margin-left: 2px;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Decorative & Particle Effects */
+.floating-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold-primary);
+    opacity: 0;
+    pointer-events: none;
+    animation: particle-float linear infinite;
+    box-shadow: 0 0 10px rgba(229, 173, 88, 0.5), 0 0 20px rgba(229, 173, 88, 0.3);
+}
+
+@keyframes particle-float {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: var(--particle-opacity, 0.8);
+    }
+
+    90% {
+        opacity: var(--particle-opacity, 0.8);
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(0.5);
+        opacity: 0;
+    }
+}
+
+.cute-sparkle {
+    position: absolute;
+    color: var(--gold-primary);
+    font-size: 14px;
+    animation: float-sparkle 3s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 10;
+    text-shadow: 0 0 10px var(--gold-glow);
+}
+
+@keyframes float-sparkle {
+    0% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-15px) rotate(15deg) scale(1.2);
+        opacity: 1;
+    }
+}
+
+.hero-title-shadow {
+    text-shadow: 0 0 30px rgba(229, 173, 88, 0.3), 0 0 60px rgba(229, 173, 88, 0.1);
+}
+
+/* ============================================================
+   GSAP SCROLL — Base states & transitions
+   ============================================================ */
+
+/* Smooth scroll — let GSAP take over, disable native where needed */
+html {
+    scroll-behavior: auto; /* Let GSAP handle smooth scroll */
+}
+
+/* GPU acceleration for parallax/animated elements */
+.hero-bg,
+.floating-particles,
+#hero-content,
+.holo-card,
+.reveal-item {
+    will-change: transform, opacity;
+}
+
+/* Scrolled header — compact with stronger backdrop blur */
+header.header-scrolled {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    background: rgba(9, 7, 18, 0.95) !important;
+    backdrop-filter: blur(20px) saturate(1.5);
+    box-shadow: 0 1px 20px rgba(0, 0, 0, 0.6), 0 0 1px rgba(229, 173, 88, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* Reveal items — GSAP starts from invisible, no CSS initial state needed */
+.reveal-item {
+    /* Base — GSAP will set opacity:0, y:50 via JS */
+    transform-style: preserve-3d;
+}
+
+/* Sticky pin spacer fix for GSAP pinSpacing */
+.gsap-pin-spacer {
+    display: block;
+}
+
+/* Prevent layout shift during pin */
+.pin-spacer {
+    pointer-events: none;
+}
+
+/* Parallax depth layer — subtle 3d separation */
+[data-depth="1"] { z-index: 1; }
+[data-depth="2"] { z-index: 2; }
+[data-depth="3"] { z-index: 3; }
+
+/* Custom Scrollbar for Sliders */
+.custom-scrollbar::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(229, 173, 88, 0.3); /* Gold with opacity */
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(229, 173, 88, 0.8);
+}

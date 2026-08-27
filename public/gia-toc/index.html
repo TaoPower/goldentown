@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gia Tộc & Tổ Chức | GOLDEN TOWN RP</title>
+    <link rel="icon" type="image/gif" href="/assets/logo/Logo.gif" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body class="antialiased overflow-x-hidden">
+    <div class="holo-grid"></div>
+
+    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-500" data-nav="true">
+        <div class="holo-glass">
+            <div class="container mx-auto px-6 py-3 relative z-10">
+                <div class="flex items-center justify-between">
+                    <a class="text-2xl font-black relative group flex items-center space-x-3 shrink-0" href="/">
+                        <img alt="Golden Town Logo" class="w-12 h-12 object-contain" src="/assets/logo/Logo.gif" />
+                        <span class="relative z-10 uppercase tracking-wider font-extrabold text-xl">
+                            <span class="text-gold">GOLDEN</span> <span class="text-white">TOWN</span>
+                        </span>
+                    </a>
+                    <nav class="hidden lg:flex items-center nav-pill">
+                        <a href="/" class="nav-pill-link">Trang Chủ</a>
+                        <a href="/#about" class="nav-pill-link">Giới Thiệu</a>
+                        <a href="/#team" class="nav-pill-link">Ban Quản Trị</a>
+                        <!-- Dropdown Luật Lệ -->
+                        <div class="relative group">
+                            <button class="nav-pill-link flex items-center gap-1 cursor-pointer">
+                                Luật Lệ <i
+                                    class="ri-arrow-down-s-line text-white/50 group-hover:text-white transition-colors"></i>
+                            </button>
+                            <div
+                                class="absolute top-full left-0 mt-2 w-60 bg-[#0f0a1e]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)] transform translate-y-2 group-hover:translate-y-0">
+                                <a href="/luat-le/thanh-pho"
+                                    class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                                    <i class="ri-building-line text-lg text-blue-400"></i> Luật Thành Phố
+                                </a>
+                                <a href="/luat-le/canh-sat"
+                                    class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                                    <i class="ri-shield-star-line text-lg text-blue-500"></i> Luật Cảnh Sát
+                                </a>
+                                <a href="/luat-le/bac-si"
+                                    class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                                    <i class="ri-heart-pulse-line text-lg text-pink-400"></i> Luật Bác Sĩ
+                                </a>
+                                <div class="h-px bg-white/10 my-1 mx-2"></div>
+                                <a href="/admin/luat-le"
+                                    class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-gold/80 hover:text-gold hover:bg-gold/10 rounded-xl transition-colors">
+                                    <i class="ri-shield-keyhole-line text-lg text-gold"></i> Đăng Tải Luật
+                                </a>
+                            </div>
+                        </div>
+                        <a href="/ban-nganh" class="nav-pill-link">Ban Ngành</a>
+                        <a href="/gia-toc" class="nav-pill-link active">Gia Tộc</a>
+                        <a href="/vinh-danh" class="nav-pill-link">Vinh Danh</a>
+                        <a href="/ao-top-top" class="nav-pill-link flex items-center gap-1.5"><i
+                                class="ri-clapperboard-line text-sm text-pink-400"></i><span>Áo Top Top</span></a>
+                    </nav>
+                    <div class="hidden lg:flex items-center shrink-0">
+                        <a href="https://discord.gg/ncrfJ5Qpge" target="_blank" class="holo-button px-6 py-2.5 text-sm">
+                            <i class="ri-discord-fill mr-2 text-lg"></i>Tham Gia Discord
+                        </a>
+                    </div>
+                    <button
+                        class="lg:hidden mobile-menu-btn holo-button-outline p-2.5 rounded-xl border border-white/10">
+                        <i class="ri-menu-line text-2xl text-gold"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu-drawer">
+        <button class="mobile-menu-close absolute top-6 right-6 text-white text-3xl"><i
+                class="ri-close-line"></i></button>
+        <div class="space-y-6 text-center">
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/">Trang Chủ</a>
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/#about">Giới Thiệu</a>
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/#team">Ban Quản Trị</a>
+
+            <div class="py-2 space-y-3">
+                <div class="text-xs font-bold text-white/30 uppercase tracking-[0.3em]">LUẬT LỆ</div>
+                <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/thanh-pho">Luật Thành
+                    Phố</a>
+                <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/canh-sat">Luật Cảnh
+                    Sát</a>
+                <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/bac-si">Luật Bác
+                    Sĩ</a>
+                <a class="mobile-nav-link block text-xl font-bold text-gold/80 hover:text-gold" href="/admin/luat-le">
+                    <i class="ri-shield-keyhole-line mr-1"></i> Đăng Tải Luật
+                </a>
+            </div>
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/ban-nganh">Ban Ngành</a>
+            <a class="mobile-nav-link block text-2xl font-bold text-gold" href="/gia-toc">Gia Tộc</a>
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/vinh-danh">Vinh Danh</a>
+            <a class="mobile-nav-link block text-2xl font-bold text-pink-400" href="/ao-top-top">
+                <i class="ri-clapperboard-line mr-2"></i>Áo Top Top
+            </a>
+        </div>
+    </div>
+
+    <main class="relative z-30 pt-32 pb-24">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center mb-16 reveal-item">
+                <div
+                    class="inline-flex items-center space-x-2 px-3 py-1 bg-white/5 border border-amber-500/30 rounded-full text-xs font-mono text-gold mb-4 uppercase tracking-widest">
+                    <span>FAMILIES & ORGANIZATIONS</span>
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-black uppercase text-white mb-4 tracking-wider">
+                    DANH SÁCH GIA TỘC <span class="text-gold">GOLDEN TOWN</span>
+                </h1>
+                <p class="text-base sm:text-lg text-white/60 font-mono max-w-2xl mx-auto">
+                    Nơi quy tụ những gia tộc và thế lực hùng mạnh nhất thành phố.
+                </p>
+            </div>
+
+            <!-- Family Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Family 1 -->
+                <div class="holo-card holo-card-gold p-8 rounded-2xl reveal-item">
+                    <div class="shimmer-effect"></div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/40 p-2 flex items-center justify-center text-gold text-3xl">
+                            <i class="ri-vip-crown-line"></i>
+                        </div>
+                        <span
+                            class="px-3 py-1 bg-amber-500/20 text-gold border border-amber-500/30 rounded-full text-xs font-mono font-bold">TOP
+                            1 GIA TỘC</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white uppercase mb-2">GOLDEN DRAGON</h3>
+                    <p class="text-sm text-white/60 mb-6 leading-relaxed">Gia tộc lâu đời với thế lực kinh tế vững mạnh,
+                        làm chủ các tuyến thương mại trọng điểm.</p>
+                    <div
+                        class="pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-white/50">
+                        <span>Thành viên: <strong class="text-white">25 / 25</strong></span>
+                        <span>Cấp độ: <strong class="text-gold">LVL 10</strong></span>
+                    </div>
+                </div>
+
+                <!-- Family 2 -->
+                <div class="holo-card holo-card-blue p-8 rounded-2xl reveal-item">
+                    <div class="shimmer-effect"></div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-blue-500/20 border border-blue-500/40 p-2 flex items-center justify-center text-blue text-3xl">
+                            <i class="ri-fire-line"></i>
+                        </div>
+                        <span
+                            class="px-3 py-1 bg-blue-500/20 text-blue border border-blue-500/30 rounded-full text-xs font-mono font-bold">TOP
+                            2 GIA TỘC</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white uppercase mb-2">CYBER SYNDICATE</h3>
+                    <p class="text-sm text-white/60 mb-6 leading-relaxed">Tổ chức công nghệ và giao thương vũ khí hàng
+                        đầu thành phố Golden Town.</p>
+                    <div
+                        class="pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-white/50">
+                        <span>Thành viên: <strong class="text-white">22 / 25</strong></span>
+                        <span>Cấp độ: <strong class="text-blue">LVL 9</strong></span>
+                    </div>
+                </div>
+
+                <!-- Family 3 -->
+                <div class="holo-card holo-card-purple p-8 rounded-2xl reveal-item">
+                    <div class="shimmer-effect"></div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-purple-500/20 border border-purple-500/40 p-2 flex items-center justify-center text-purple text-3xl">
+                            <i class="ri-sword-line"></i>
+                        </div>
+                        <span
+                            class="px-3 py-1 bg-purple-500/20 text-purple border border-purple-500/30 rounded-full text-xs font-mono font-bold">TOP
+                            3 GIA TỘC</span>
+                    </div>
+                    <h3 class="text-2xl font-black text-white uppercase mb-2">NIGHTSHADE CARTEL</h3>
+                    <p class="text-sm text-white/60 mb-6 leading-relaxed">Liên minh tác chiến đường phố kỷ luật cao và
+                        chiến thuật biến hóa.</p>
+                    <div
+                        class="pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-white/50">
+                        <span>Thành viên: <strong class="text-white">20 / 25</strong></span>
+                        <span>Cấp độ: <strong class="text-purple">LVL 8</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-12 bg-slate-950 border-t border-white/5 text-center relative z-30">
+        <p class="text-white/50 text-sm">© 2026 Golden Town RP. All Rights Reserved.</p>
+    </footer>
+
+    <script src="/js/particles.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/animations.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ban Ngành | GOLDEN TOWN RP</title>
+    <link rel="icon" type="image/gif" href="/assets/logo/Logo.gif" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body class="antialiased overflow-x-hidden">
+    <div class="holo-grid"></div>
+
+    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-500" data-nav="true">
+        <div class="holo-glass">
+            <div class="container mx-auto px-6 py-3 relative z-10">
+                <div class="flex items-center justify-between">
+                    <a class="text-2xl font-black relative group flex items-center space-x-3 shrink-0" href="/">
+                        <img alt="Golden Town Logo" class="w-12 h-12 object-contain" src="/assets/logo/Logo.gif" />
+                        <span class="relative z-10 uppercase tracking-wider font-extrabold text-xl">
+                            <span class="text-gold">GOLDEN</span> <span class="text-white">TOWN</span>
+                        </span>
+                    </a>
+                    <nav class="hidden lg:flex items-center nav-pill">
+                        <a href="/" class="nav-pill-link">Trang Chủ</a>
+                        <a href="/#about" class="nav-pill-link">Giới Thiệu</a>
+                        <a href="/#team" class="nav-pill-link">Ban Quản Trị</a>
+                        <!-- Dropdown Luật Lệ -->
+                        <div class="relative group">
+                            <button class="nav-pill-link flex items-center gap-1 cursor-pointer">
+                                Luật Lệ <i
+                                    class="ri-arrow-down-s-line text-white/50 group-hover:text-white transition-colors"></i>
+                            </button>
+                            <div
+                                class="absolute top-full left-0 mt-2 w-60 bg-[#0f0a1e]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)] transform translate-y-2 group-hover:translate-y-0">
+                                <a href="/luat-le/thanh-pho"
+                                    class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                                    <i class="ri-building-line text-lg text-blue-400"></i> Luật Thành Phố
+                                </a>
+                                <a href="/luat-le/canh-sat"
+                                    class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                                    <i class="ri-shield-star-line text-lg text-blue-500"></i> Luật Cảnh Sát
+                                </a>
+                                <a href="/luat-le/bac-si"
+                                    class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                                    <i class="ri-heart-pulse-line text-lg text-pink-400"></i> Luật Bác Sĩ
+                                </a>
+                                <div class="h-px bg-white/10 my-1 mx-2"></div>
+                                <a href="/admin/luat-le"
+                                    class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-gold/80 hover:text-gold hover:bg-gold/10 rounded-xl transition-colors">
+                                    <i class="ri-shield-keyhole-line text-lg text-gold"></i> Đăng Tải Luật
+                                </a>
+                            </div>
+                        </div>
+                        <a href="/ban-nganh" class="nav-pill-link active">Ban Ngành</a>
+                        <!-- <a href="/gia-toc" class="nav-pill-link">Gia Tộc</a> -->
+                        <a href="/vinh-danh" class="nav-pill-link">Vinh Danh</a>
+                        <a href="/ao-top-top" class="nav-pill-link flex items-center gap-1.5"><i
+                                class="ri-clapperboard-line text-sm text-pink-400"></i><span>Áo Top Top</span></a>
+                    </nav>
+                    <div class="hidden lg:flex items-center shrink-0">
+                        <a href="https://discord.gg/ncrfJ5Qpge" target="_blank" class="holo-button px-6 py-2.5 text-sm">
+                            <i class="ri-discord-fill mr-2 text-lg"></i>Tham Gia Discord
+                        </a>
+                    </div>
+                    <button
+                        class="lg:hidden mobile-menu-btn holo-button-outline p-2.5 rounded-xl border border-white/10">
+                        <i class="ri-menu-line text-2xl text-gold"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu-drawer">
+        <button class="mobile-menu-close absolute top-6 right-6 text-white text-3xl"><i
+                class="ri-close-line"></i></button>
+        <div class="space-y-6 text-center">
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/">Trang Chủ</a>
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/#about">Giới Thiệu</a>
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/#team">Ban Quản Trị</a>
+
+            <div class="py-2 space-y-3">
+                <div class="text-xs font-bold text-white/30 uppercase tracking-[0.3em]">LUẬT LỆ</div>
+                <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/thanh-pho">Luật Thành
+                    Phố</a>
+                <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/canh-sat">Luật Cảnh
+                    Sát</a>
+                <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/bac-si">Luật Bác
+                    Sĩ</a>
+                <a class="mobile-nav-link block text-xl font-bold text-gold/80 hover:text-gold" href="/admin/luat-le">
+                    <i class="ri-shield-keyhole-line mr-1"></i> Đăng Tải Luật
+                </a>
+            </div>
+            <a class="mobile-nav-link block text-2xl font-bold text-gold" href="/ban-nganh">Ban Ngành</a>
+            <!-- <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/gia-toc">Gia Tộc</a> -->
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/vinh-danh">Vinh Danh</a>
+            <a class="mobile-nav-link block text-2xl font-bold text-pink-400" href="/ao-top-top">
+                <i class="ri-clapperboard-line mr-2"></i>Áo Top Top
+            </a>
+        </div>
+    </div>
+
+    <main class="relative z-30 pt-28 pb-24">
+        <div class="container mx-auto px-6 max-w-5xl">
+
+            <!-- Page Header -->
+            <div class="text-center mb-8 reveal-item">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-mono text-white/40 mb-4 uppercase tracking-[0.2em]">
+                    <span class="w-1.5 h-1.5 bg-white/40 rounded-full"></span> BAN NGÀNH THÀNH PHỐ
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-black uppercase text-white mb-3 tracking-wider">
+                    BAN NGÀNH <span class="text-gold">GOLDEN TOWN</span>
+                </h1>
+                <p class="text-sm text-white/40 font-mono max-w-xl mx-auto">
+                    Danh sách Ban Chỉ Huy &amp; Lực lượng Cảnh Sát (LSPD) và Y Tế (EMS) Golden Town.
+                </p>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8 reveal-item">
+                <a href="https://discord.gg/ncrfJ5Qpge" target="_blank"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-300 text-sm font-bold hover:bg-blue-500/25 transition-colors font-mono uppercase tracking-wider">
+                    <i class="ri-shield-star-line"></i> Cảnh sát (LSPD)
+                </a>
+                <a href="https://discord.gg/ncrfJ5Qpge" target="_blank"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-pink-500/15 border border-pink-500/30 text-pink-300 text-sm font-bold hover:bg-pink-500/25 transition-colors font-mono uppercase tracking-wider">
+                    <i class="ri-heart-pulse-line"></i> Công việc (EMS)
+                </a>
+            </div>
+
+            <!-- Discord Offline Banner -->
+            <div id="discord-status-banner" class="hidden mb-6"></div>
+
+            <!-- Tabs -->
+            <div class="flex justify-center gap-3 mb-8 reveal-item">
+                <button id="tab-police"
+                    class="nav-pill-link active px-6 py-2.5 text-sm font-bold flex items-center gap-2 border border-white/10">
+                    <i class="ri-shield-star-line text-blue-400"></i>
+                    CẢNH SÁT — LSPD (<span id="police-count">0</span>)
+                </button>
+                <button id="tab-ems"
+                    class="nav-pill-link px-6 py-2.5 text-sm font-bold flex items-center gap-2 border border-white/10">
+                    <i class="ri-heart-pulse-line text-pink-400"></i>
+                    BỆNH VIỆN — EMS (<span id="ems-count">0</span>)
+                </button>
+            </div>
+
+            <!-- Police Section -->
+            <div id="section-police" class="space-y-2">
+                <div id="police-members-container">
+                    <div class="text-center py-16 text-white/30 font-mono text-sm">
+                        <i class="ri-loader-4-line animate-spin text-3xl mb-3 block text-blue-400"></i>
+                        Đang đồng bộ dữ liệu Cảnh sát từ Discord...
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMS Section -->
+            <div id="section-ems" class="hidden space-y-2">
+                <div id="ems-members-container">
+                    <div class="text-center py-16 text-white/30 font-mono text-sm">
+                        <i class="ri-loader-4-line animate-spin text-3xl mb-3 block text-pink-400"></i>
+                        Đang đồng bộ dữ liệu Y tế từ Discord...
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-10 bg-[#050309] border-t border-white/5 text-center relative z-30">
+        <div class="container mx-auto px-6">
+            <p class="text-white/45 text-sm mb-3 tracking-wide">© 2026 Golden Town RP. Tất cả các quyền được bảo lưu.
+            </p>
+            <p class="text-[11px] font-mono text-white/30 uppercase tracking-[0.18em] mb-2">
+                Được phát triển bởi Ban Quản Trị <span class="text-gold font-bold">Golden Town</span>
+            </p>
+            <p class="text-[10px] font-mono text-white/20 tracking-widest">Made by Nguyễn Trí</p>
+        </div>
+    </footer>
+
+    <script src="/js/particles.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/animations.js"></script>
+    <script src="/js/ban-nganh.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

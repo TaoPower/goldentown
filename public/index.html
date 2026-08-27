@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GOLDEN TOWN | Server GTA V FiveM Việt Nam Đẳng Cấp Thế Hệ Mới</title>
+    <link rel="icon" type="image/gif" href="/assets/logo/Logo.gif" />
+    <meta name="description"
+        content="Trang chủ chính thức của GOLDEN TOWN - Máy chủ GTA V FiveM Roleplay đỉnh cao tại Việt Nam. Trải nghiệm nhập vai chân thực, tối ưu hóa FPS, xe độ độc quyền và luật lệ văn minh." />
+    <meta name="keywords" content="GTA V, FiveM, Roleplay, Golden Town, goldentown.vn, server FiveM Viet Nam" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="GOLDEN TOWN | Server GTA V FiveM Việt Nam Thế Hệ Mới" />
+    <meta property="og:description"
+        content="Khởi đầu cuộc sống mới tại Golden Town. Kinh tế cân bằng, cộng đồng văn minh, tính năng độc quyền, FPS mượt mà." />
+    <meta property="og:image" content="/assets/logo/Logo.gif" />
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" />
+
+    <!-- Tailwind Play CDN for layout utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+    <!-- Ambient Holographic Grid -->
+    <div class="holo-grid"></div>
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 w-full z-40 transition-all duration-500" data-nav="true">
+        <div class="holo-glass">
+            <div class="container mx-auto px-6 py-3 relative z-10">
+                <div class="flex items-center justify-between">
+                    <!-- Left: Logo -->
+                    <a class="text-2xl font-black relative group flex items-center space-x-3 shrink-0" href="/">
+                        <img alt="GOLDEN TOWN Logo" class="w-12 h-12 object-contain" src="/assets/logo/Logo.gif" />
+                        <span class="relative z-10 uppercase tracking-wider font-extrabold text-xl">
+                            <span class="text-[#a87803]">GOLDEN</span> <span class="text-white">TOWN</span>
+                        </span>
+                    </a>
+
+                    <!-- Center: Navigation Pills -->
+                    <nav class="hidden lg:flex items-center nav-pill">
+                        <a href="/" class="nav-pill-link active">Trang Chủ</a>
+                        <a href="#about" class="nav-pill-link">Giới Thiệu</a>
+                        <a href="#team" class="nav-pill-link">Ban Quản Trị</a>
+                        <!-- Dropdown Luật Lệ -->
+                        <div class="relative group">
+                            <button class="nav-pill-link flex items-center gap-1 cursor-pointer">
+                                Luật Lệ <i
+                                    class="ri-arrow-down-s-line text-white/50 group-hover:text-white transition-colors"></i>
+                            </button>
+                            <div
+                                class="absolute top-full left-0 mt-2 w-60 bg-[#0f0a1e]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)] transform translate-y-2 group-hover:translate-y-0">
+                                <a href="/luat-le/thanh-pho"
+                                    class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                                    <i class="ri-building-line text-lg text-blue-400"></i> Luật Thành Phố
+                                </a>
+                                <a href="/luat-le/canh-sat"
+                                    class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                                    <i class="ri-shield-star-line text-lg text-blue-500"></i> Luật Cảnh Sát
+                                </a>
+                                <a href="/luat-le/bac-si"
+                                    class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition-colors">
+                                    <i class="ri-heart-pulse-line text-lg text-pink-400"></i> Luật Bác Sĩ
+                                </a>
+                            </div>
+                        </div>
+                        <a href="/ban-nganh" class="nav-pill-link">Ban Ngành</a>
+                        <!-- <a href="/gia-toc" class="nav-pill-link">Gia Tộc</a> -->
+                        <a href="/vinh-danh" class="nav-pill-link">Vinh Danh</a>
+                        <a href="/ao-top-top" class="nav-pill-link flex items-center gap-1.5">
+                            <i class="ri-clapperboard-line text-sm text-pink-400"></i>
+                            <span>Áo Top Top</span>
+                        </a>
+                    </nav>
+
+                    <!-- Right: Discord CTA -->
+                    <div class="hidden lg:flex items-center shrink-0">
+                        <a href="https://discord.gg/ncrfJ5Qpge" target="_blank" rel="noopener noreferrer"
+                            class="discord-btn text-sm">
+                            <span class="discord-btn-dot"></span> THAM GIA DISCORD
+                        </a>
+                    </div>
+
+                    <!-- Mobile Hamburger -->
+                    <button
+                        class="lg:hidden mobile-menu-btn holo-button-outline p-2.5 rounded-xl border border-white/10">
+                        <i class="ri-menu-line text-2xl text-gold"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-menu-drawer">
+        <button class="mobile-menu-close absolute top-6 right-6 text-white text-3xl">
+            <i class="ri-close-line"></i>
+        </button>
+        <div class="space-y-6 text-center">
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/">Trang Chủ</a>
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="#about">Giới Thiệu</a>
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="#team">Ban Quản Trị</a>
+
+            <div class="py-2 space-y-3">
+                <div class="text-xs font-bold text-white/30 uppercase tracking-[0.3em]">LUẬT LỆ</div>
+                <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/thanh-pho">Luật Thành
+                    Phố</a>
+                <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/canh-sat">Luật Cảnh
+                    Sát</a>
+                <a class="mobile-nav-link block text-xl font-bold hover:text-gold" href="/luat-le/bac-si">Luật Bác
+                    Sĩ</a>
+            </div>
+
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/ban-nganh">Ban Ngành</a>
+            <!-- <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/gia-toc">Gia Tộc</a> -->
+            <a class="mobile-nav-link block text-2xl font-bold hover:text-gold" href="/vinh-danh">Vinh Danh</a>
+            <a class="mobile-nav-link block text-2xl font-bold text-pink-400" href="/ao-top-top">
+                <i class="ri-clapperboard-line mr-2"></i>Áo Top Top
+            </a>
+            <div class="pt-6 flex justify-center">
+                <a href="https://discord.gg/ncrfJ5Qpge" target="_blank" rel="noopener noreferrer"
+                    class="discord-btn text-base">
+                    <span class="discord-btn-dot"></span> THAM GIA DISCORD
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-30">
+        <!-- Banner Section -->
+        <section id="home"
+            class="h-[45vh] sm:h-[65vh] md:h-[90vh] flex items-center justify-center relative overflow-hidden">
+            <div
+                class="absolute inset-0 bg-[url('/assets/images/Banner.png')] bg-cover bg-center bg-no-repeat opacity-90">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#090712] via-transparent to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#090712]/60 to-transparent h-32"></div>
+            <!-- Dynamic Particles -->
+            <div class="floating-particles absolute inset-0"></div>
+            <!-- Decorative Sparkles -->
+            <span class="cute-sparkle" style="left: 15%; top: 20%; font-size: 24px;">✦</span>
+            <span class="cute-sparkle" style="right: 20%; top: 30%; font-size: 18px; animation-delay: 1s;">✦</span>
+            <span class="cute-sparkle" style="left: 25%; bottom: 25%; font-size: 16px; animation-delay: 2s;">✦</span>
+            <span class="cute-sparkle" style="right: 35%; bottom: 40%; font-size: 22px; animation-delay: 0.5s;">✦</span>
+        </section>
+
+        <!-- Content Section -->
+        <section id="hero-content" class="relative z-20 py-16 bg-[#16112a]/40 backdrop-blur-sm border-b border-white/5">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="max-w-4xl mx-auto text-center flex flex-col items-center">
+                    <!-- Status Pill -->
+                    <div
+                        class="inline-flex items-center space-x-2 px-4 py-1.5 bg-white/5 border border-amber-500/30 rounded-full text-xs font-mono text-gold mb-8 tracking-widest uppercase animate-pulse shadow-sm">
+                        <span class="w-2 h-2 bg-gold rounded-full"></span>
+                        <span>KHAI MỞ CHÍNH THỨC — COOMING SOON</span>
+                    </div>
+
+                    <!-- Main Hero Typography -->
+                    <div class="mb-8 relative reveal-item">
+                        <h1
+                            class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-4 tracking-wider uppercase leading-none hero-title-shadow relative inline-block">
+                            <span class="cute-sparkle" style="left: -30px; top: -10px; font-size: 28px;">✦</span>
+                            <span class="text-gold">GOLDEN</span> <span class="text-white">TOWN</span>
+                            <span class="cute-sparkle"
+                                style="right: -40px; bottom: 10px; font-size: 20px; animation-delay: 1.5s;">✦</span>
+                        </h1>
+                        <p class="text-base sm:text-xl text-white/60 font-mono max-w-2xl mx-auto uppercase tracking-wide typewriter-text typewriter-cursor"
+                            data-speed="60">
+                            THẾ GIỚI NHẬP VAI GTA V ĐẲNG CẤP - OPEN COOMING SOON
+                        </p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row justify-center gap-5 w-full max-w-md mb-16 reveal-item">
+                        <a href="/gioi-thieu" class="holo-button-outline px-8 py-4 text-base font-bold">
+                            <i class="ri-compass-3-line mr-2 text-xl"></i>KHÁM PHÁ GOLDEN TOWN
+                        </a>
+                    </div>
+
+                    <!-- Metrics / Statistics -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-4xl reveal-item">
+                        <div class="holo-card p-6 rounded-2xl text-center">
+                            <div class="shimmer-effect"></div>
+                            <div class="counter text-3xl md:text-4xl font-black text-gold mb-1" data-target="24/7">0
+                            </div>
+                            <div class="text-xs text-white/50 font-mono uppercase tracking-wider">HỖ TRỢ CƯ DÂN</div>
+                        </div>
+                        <div class="holo-card holo-card-gold p-6 rounded-2xl text-center">
+                            <div class="shimmer-effect"></div>
+                            <div class="counter text-3xl md:text-4xl font-black text-blue mb-1" data-target="∞">0
+                            </div>
+                            <div class="text-xs text-white/50 font-mono uppercase tracking-wider">SỰ KIỆN</div>
+                        </div>
+                        <div class="holo-card holo-card-blue p-6 rounded-2xl text-center">
+                            <div class="shimmer-effect"></div>
+                            <div class="counter text-3xl md:text-4xl font-black text-mint mb-1" data-target="99.9%">0
+                            </div>
+                            <div class="text-xs text-white/50 font-mono uppercase tracking-wider">SERVER UPDATE TIME
+                            </div>
+                        </div>
+                        <div class="holo-card holo-card-purple p-6 rounded-2xl text-center">
+                            <div class="shimmer-effect"></div>
+                            <div class="counter text-3xl md:text-4xl font-black text-purple mb-1" data-target="∞">0
+                            </div>
+                            <div class="text-xs text-white/50 font-mono uppercase tracking-wider">SLOT KẾT NỐI</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Golden Town Section -->
+        <section id="about" class="py-24 relative">
+            <div class="container mx-auto px-6 relative z-10 max-w-6xl">
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
+                    <div>
+                        <div
+                            class="inline-flex items-center space-x-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-white/50 mb-4 tracking-widest uppercase select-none">
+                            <span class="w-1.5 h-1.5 bg-pink-500 rounded-full animate-pulse"></span>
+                            <span>VỀ CHÚNG TÔI</span>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-black uppercase tracking-wider text-white leading-tight">
+                            TẠI SAO CHỌN<br />
+                            <span class="text-gold">GOLDEN</span> <span class="text-white">TOWN</span>?
+                        </h2>
+                    </div>
+                    <p class="text-base text-white/50 max-w-sm leading-relaxed md:text-right">
+                        Máy chủ roleplay GTA V với cơ chế độc đáo, tối ưu hiệu năng và cộng đồng văn minh.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                    <!-- Feature Card 01 -->
+                    <div
+                        class="md:col-span-7 bg-[#1c1528] border border-pink-500/20 p-0 rounded-2xl relative group overflow-hidden min-h-[360px] reveal-item shadow-[0_0_15px_rgba(255,117,195,0.1)]">
+                        <div class="shimmer-effect"></div>
+                        <span class="cute-sparkle text-pink-400" style="right:16px;top:12px">✦</span>
+                        <span class="cute-sparkle text-pink-400" style="left:45%;bottom:14px;font-size:11px">✦</span>
+                        <div
+                            class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-pink-500/15 to-transparent rounded-bl-[80px] pointer-events-none">
+                        </div>
+                        <div class="relative z-10 p-8 md:p-10 flex flex-col justify-between h-full">
+                            <div>
+                                <span class="text-[11px] font-mono text-pink-400/60 tracking-[0.3em] uppercase">0
+                                    1</span>
+                                <div class="flex items-center gap-4 mt-3 mb-5">
+                                    <div
+                                        class="w-12 h-12 bg-pink-500/15 border border-pink-500/25 rounded-xl flex items-center justify-center">
+                                        <i class="ri-speed-up-line text-xl text-pink-400"></i>
+                                    </div>
+                                    <h3 class="text-2xl md:text-3xl font-black text-white uppercase tracking-wide">Hệ
+                                        Thống<br />Tối Ưu</h3>
+                                </div>
+                                <p class="text-white/55 leading-relaxed text-sm max-w-md">Mã nguồn được tối ưu hóa ở mức
+                                    cao nhất, đảm bảo chỉ số FPS ổn định, mượt mà trên nhiều cấu hình máy, mang lại trải
+                                    nghiệm không giật lag.</p>
+                            </div>
+                            <div class="flex items-center gap-6 mt-8 pt-6 border-t border-white/5">
+                                <div>
+                                    <div class="text-2xl font-black text-pink-400">60+</div>
+                                    <div class="text-[10px] text-white/40 font-mono uppercase tracking-wider">FPS Trung
+                                        Bình</div>
+                                </div>
+                                <div class="w-px h-8 bg-white/10"></div>
+                                <div>
+                                    <div class="text-2xl font-black text-purple-400">99.9%</div>
+                                    <div class="text-[10px] text-white/40 font-mono uppercase tracking-wider">Server
+                                        Uptime</div>
+                                </div>
+                                <div class="w-px h-8 bg-white/10"></div>
+                                <div>
+                                    <div class="text-2xl font-black text-blue-400">24/7</div>
+                                    <div class="text-[10px] text-white/40 font-mono uppercase tracking-wider">Hỗ Trợ
+                                        Online</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature Card 02 & 03 Stack -->
+                    <div class="md:col-span-5 flex flex-col gap-5">
+                        <!-- Feature 02 -->
+                        <div
+                            class="bg-[#1f1a14] border border-amber-500/30 p-0 rounded-2xl relative group overflow-hidden flex-1 min-h-[170px] reveal-item shadow-[0_0_15px_rgba(229,173,88,0.1)]">
+                            <div class="shimmer-effect"></div>
+                            <span class="cute-sparkle text-amber-400" style="right:10px;top:10px">✦</span>
+                            <div
+                                class="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-amber-500/10 to-transparent rounded-tr-[60px] pointer-events-none">
+                            </div>
+                            <div class="relative z-10 p-7 flex flex-col justify-between h-full">
+                                <div>
+                                    <span class="text-[11px] font-mono text-amber-500/60 tracking-[0.3em] uppercase">0
+                                        2</span>
+                                    <div class="flex items-center gap-3 mt-2 mb-3">
+                                        <div
+                                            class="w-10 h-10 bg-amber-500/15 border border-amber-500/25 rounded-lg flex items-center justify-center">
+                                            <i class="ri-coins-line text-lg text-amber-400"></i>
+                                        </div>
+                                        <h3 class="text-xl font-black text-white uppercase tracking-wide">Kinh Tế Cân
+                                            Bằng</h3>
+                                    </div>
+                                </div>
+                                <p class="text-white/50 leading-relaxed text-sm">Hệ thống kinh tế chặt chẽ, cân bằng
+                                    giữa ngành nghề hợp pháp và phi pháp — hỗ trợ cả dân cày lẫn dân chơi.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 03 -->
+                        <div
+                            class="bg-[#181324] border border-purple-500/30 p-0 rounded-2xl relative group overflow-hidden flex-1 min-h-[170px] reveal-item shadow-[0_0_15px_rgba(180,151,255,0.1)]">
+                            <div class="shimmer-effect"></div>
+                            <span class="cute-sparkle text-purple-400" style="right:14px;top:6px">✦</span>
+                            <div
+                                class="absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl from-purple-500/10 to-transparent rounded-bl-[50px] pointer-events-none">
+                            </div>
+                            <div class="relative z-10 p-7 flex flex-col justify-between h-full">
+                                <div>
+                                    <span class="text-[11px] font-mono text-purple-400/60 tracking-[0.3em] uppercase">0
+                                        3</span>
+                                    <div class="flex items-center gap-3 mt-2 mb-3">
+                                        <div
+                                            class="w-10 h-10 bg-purple-500/15 border border-purple-500/25 rounded-lg flex items-center justify-center">
+                                            <i class="ri-shield-star-line text-lg text-purple-400"></i>
+                                        </div>
+                                        <h3 class="text-xl font-black text-white uppercase tracking-wide">Cộng Đồng Văn
+                                            Minh</h3>
+                                    </div>
+                                </div>
+                                <p class="text-white/50 leading-relaxed text-sm">Đội ngũ quản trị giám sát nghiêm ngặt
+                                    chống toxic, hack/cheat — duy trì thế giới nhập vai chuẩn mực và tôn trọng.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rules Section -->
+        <section id="rules" class="py-24 relative overflow-hidden">
+            <div
+                class="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(circle_at_center,rgba(255,117,195,0.08),transparent_60%)]">
+            </div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-7">
+                            <div
+                                class="inline-flex items-center space-x-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-white/50 mb-6 tracking-widest uppercase select-none">
+                                <i class="ri-scales-3-line text-pink-500"></i>
+                                <span>PHÁP TRỊ VÀ VĂN MINH</span>
+                            </div>
+                            <h2
+                                class="text-4xl md:text-5xl font-black mb-6 uppercase tracking-wider text-white leading-tight">
+                                LUẬT PHÁP<br />
+                                <span class="text-pink-500">THÀNH PHỐ</span>
+                            </h2>
+                            <div class="w-16 h-1 bg-pink-500 rounded-full mb-6"></div>
+                            <p class="text-base text-white/55 max-w-lg leading-relaxed mb-8">
+                                Để duy trì một môi trường nhập vai chất lượng, lành mạnh và công bằng, Golden Town thiết
+                                lập bộ luật pháp chi tiết cho mọi cư dân. Vui lòng đọc kỹ trước khi tham gia.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a class="group relative overflow-hidden px-8 py-4 text-center rounded-xl bg-[#2e1826] border border-pink-500/30 text-white font-bold hover:bg-pink-500/20 transition-all shadow-[0_0_15px_rgba(255,117,195,0.2)]"
+                                    href="/luat-le/thanh-pho">
+                                    <span class="relative z-10 flex items-center justify-center"><i
+                                            class="ri-book-open-line mr-2 text-xl"></i>XEM LUẬT LỆ CHI TIẾT</span>
+                                </a>
+                                <a href="https://discord.gg/ncrfJ5Qpge" target="_blank" rel="noopener noreferrer"
+                                    class="group relative overflow-hidden px-8 py-4 border border-purple-500/40 bg-[#1c1628] text-white font-bold rounded-xl hover:bg-purple-500/20 transition-all text-center shadow-[0_0_15px_rgba(180,151,255,0.15)]">
+                                    <span class="relative z-10 flex items-center justify-center"><i
+                                            class="ri-discord-line mr-2 text-xl"></i>HỎI ĐÁP QUA DISCORD</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="md:col-span-5">
+                            <div
+                                class="bg-[#1c1528] border border-pink-500/20 p-0 rounded-2xl relative group overflow-hidden shadow-[0_0_20px_rgba(255,117,195,0.1)]">
+                                <div class="shimmer-effect"></div>
+                                <span class="cute-sparkle text-pink-400" style="right:14px;top:10px">✦</span>
+                                <span class="cute-sparkle text-pink-400"
+                                    style="left:40%;bottom:12px;font-size:11px">✦</span>
+                                <div
+                                    class="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-pink-500/10 to-transparent rounded-br-[60px] pointer-events-none">
+                                </div>
+                                <div class="relative z-10 p-8 space-y-6">
+                                    <div class="text-[11px] font-mono text-pink-400/60 tracking-[0.3em] uppercase">QUY
+                                        TẮC CỐT LÕI</div>
+                                    <div class="space-y-4">
+                                        <div
+                                            class="flex items-start gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-pink-500/30 transition-colors">
+                                            <div
+                                                class="w-10 h-10 shrink-0 bg-pink-500/15 border border-pink-500/25 rounded-lg flex items-center justify-center">
+                                                <i class="ri-shield-check-line text-lg text-pink-400"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-sm font-bold text-white mb-1">Tôn Trọng & Văn Minh</h4>
+                                                <p class="text-xs text-white/40 leading-relaxed">Không toxic, không quấy
+                                                    rối — duy trì tinh thần nhập vai chuyên nghiệp.</p>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="flex items-start gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-amber-500/30 transition-colors">
+                                            <div
+                                                class="w-10 h-10 shrink-0 bg-amber-500/15 border border-amber-500/25 rounded-lg flex items-center justify-center">
+                                                <i class="ri-prohibited-2-line text-lg text-amber-400"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-sm font-bold text-white mb-1">Chống Hack & Cheat</h4>
+                                                <p class="text-xs text-white/40 leading-relaxed">Zero tolerance — mọi
+                                                    hành vi gian lận sẽ bị xử lý triệt để.</p>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="flex items-start gap-4 p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-purple-500/30 transition-colors">
+                                            <div
+                                                class="w-10 h-10 shrink-0 bg-purple-500/15 border border-purple-500/25 rounded-lg flex items-center justify-center">
+                                                <i class="ri-scales-line text-lg text-purple-400"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-sm font-bold text-white mb-1">Công Bằng & Minh Bạch</h4>
+                                                <p class="text-xs text-white/40 leading-relaxed">Hệ thống xử lý vi phạm
+                                                    rõ ràng, áp dụng đồng đều cho tất cả.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ban Quản Trị Section — Lobby Cards + Admin Slider -->
+        <section id="team" class="py-24 relative overflow-hidden">
+            <div class="container mx-auto px-6 relative z-10" style="max-width:1400px">
+                <!-- Section Header -->
+                <div class="text-center mb-14 reveal-item">
+                    <div
+                        class="inline-flex items-center space-x-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-white/50 mb-4 tracking-widest uppercase">
+                        <span>ADMINISTRATION</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-wider text-white mb-4">
+                        BAN QUẢN TRỊ THÀNH PHỐ
+                    </h2>
+                    <p class="text-base text-white/60 max-w-xl mx-auto">
+                        Đội ngũ điều hành, phát triển kỹ thuật và xây dựng cộng đồng Golden Town 24/7.
+                    </p>
+                </div>
+
+                <!-- Lobby Cards Row (Top) — Dynamic from /api/staff -->
+                <div id="team-lobby-container" style="
+                        display: flex;
+                        justify-content: center;
+                        align-items: flex-end;
+                        gap: 16px;
+                        flex-wrap: wrap;
+                        padding: 0 1rem 1.5rem;
+                        min-height: 320px;
+                    ">
+                    <!-- Loading State -->
+                    <div
+                        style="display:flex;align-items:center;justify-content:center;width:100%;gap:12px;color:rgba(255,255,255,0.3);font-family:'JetBrains Mono',monospace;font-size:0.85rem">
+                        <i class="ri-loader-4-line"
+                            style="font-size:2rem;color:rgba(229,173,88,0.5);animation:spin 1s linear infinite"></i>
+                        <span>Đang tải dữ liệu Ban Quản Trị...</span>
+                    </div>
+                </div>
+
+                <!-- Scroll Hint -->
+                <div
+                    style="text-align:center;color:rgba(255,255,255,0.25);font-size:0.75rem;font-family:'JetBrains Mono',monospace;letter-spacing:0.1em;margin-bottom:3rem">
+                    <i class="ri-arrow-left-right-line" style="margin-right:6px"></i> HOVER ĐỂ TƯƠNG TÁC
+                </div>
+
+                <!-- Admin Infinite Slider (Bottom Row) -->
+                <div id="team-slider-section" style="display:none">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;padding:0 0.5rem">
+                        <span style="width:8px;height:8px;border-radius:50%;background:#b497ff;flex-shrink:0"></span>
+                        <span
+                            style="font-size:0.7rem;font-family:'JetBrains Mono',monospace;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.15em;font-weight:700">ADMIN
+                            • SUPPORT</span>
+                        <div style="flex:1;height:1px;background:rgba(255,255,255,0.06)"></div>
+                    </div>
+
+                    <div class="infinite-slider-container" style="padding: 8px 0 16px;">
+                        <div id="team-slider-track" class="infinite-slider-track"
+                            style="gap:14px;animation-name:scrollTrack;animation-timing-function:linear;animation-iteration-count:infinite">
+                            <!-- Populated dynamically by team.js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Server Connect & Steps -->
+
+        <section id="join" class="py-24 relative overflow-hidden">
+            <div
+                class="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(circle_at_center,rgba(255,117,195,0.05),transparent_70%)]">
+            </div>
+            <div class="container mx-auto px-6 relative z-10 max-w-6xl">
+
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row justify-between md:items-end mb-12 gap-6 reveal-item">
+                    <div>
+                        <div
+                            class="inline-flex items-center space-x-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-mono text-white/50 mb-4 tracking-widest uppercase select-none">
+                            <span class="w-1.5 h-1.5 bg-white/50 rounded-full"></span>
+                            <span>CONNECT</span>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl font-black uppercase tracking-wider text-white leading-tight">
+                            HƯỚNG DẪN<br />
+                            <span class="text-pink-500">THAM GIA</span>
+                        </h2>
+                    </div>
+                    <p class="text-base text-white/50 max-w-sm leading-relaxed md:text-right">
+                        Chỉ với vài bước đơn giản để gia nhập cộng đồng Golden Town ngay hôm nay.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <!-- Left Card: Steps -->
+                    <div
+                        class="md:col-span-7 bg-[#1c1528] border border-pink-500/30 p-8 md:p-10 rounded-2xl relative group overflow-hidden shadow-[0_0_30px_rgba(255,117,195,0.15)] reveal-item">
+                        <div class="shimmer-effect"></div>
+                        <span class="cute-sparkle text-pink-400" style="right:16px;top:12px">✦</span>
+                        <span class="cute-sparkle text-pink-400" style="left:16px;bottom:12px">✦</span>
+
+                        <div class="text-[11px] font-mono text-pink-400/60 tracking-[0.3em] uppercase mb-8">CÁC BƯỚC
+                            THAM GIA</div>
+
+                        <div class="relative pl-12 space-y-10">
+                            <!-- Vertical Line -->
+                            <div
+                                class="absolute left-[19px] top-2 bottom-2 w-px bg-white/10 border-l border-dashed border-white/20">
+                            </div>
+
+                            <!-- Step 01 -->
+                            <div class="relative">
+                                <div
+                                    class="absolute -left-12 top-0 w-10 h-10 rounded-xl bg-pink-500/20 border border-pink-500/40 flex items-center justify-center text-pink-400 font-black text-sm shadow-[0_0_10px_rgba(255,117,195,0.2)]">
+                                    01
+                                </div>
+                                <h4 class="text-lg font-bold text-white mb-2">Tham gia Discord Server</h4>
+                                <p class="text-sm text-white/50 leading-relaxed">Vào Discord của Golden Town để đăng ký
+                                    Whitelist, đọc hướng dẫn và cập nhật tin tức mới nhất.</p>
+                            </div>
+
+                            <!-- Step 02 -->
+                            <div class="relative">
+                                <div
+                                    class="absolute -left-12 top-0 w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-black text-sm shadow-[0_0_10px_rgba(229,173,88,0.2)]">
+                                    02
+                                </div>
+                                <h4 class="text-lg font-bold text-white mb-2">Cài đặt FiveM & Đăng ký cư dân</h4>
+                                <p class="text-sm text-white/50 leading-relaxed">Tải FiveM, tạo nhân vật và hoàn tất quy
+                                    trình duyệt Whitelist trên Discord.</p>
+                            </div>
+
+                            <!-- Step 03 -->
+                            <div class="relative">
+                                <div
+                                    class="absolute -left-12 top-0 w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400 font-black text-sm shadow-[0_0_10px_rgba(180,151,255,0.2)]">
+                                    03
+                                </div>
+                                <h4 class="text-lg font-bold text-white mb-2">Kết nối & Bắt đầu phiêu lưu</h4>
+                                <p class="text-sm text-white/50 leading-relaxed">Nhập IP máy chủ vào FiveM hoặc tìm
+                                    "Golden Town" trong danh sách server và bắt đầu nhập vai!</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-10 pt-8 border-t border-white/5">
+                            <a href="https://discord.gg/ncrfJ5Qpge" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 bg-[#2e1826] border border-pink-500/30 text-white font-bold rounded-xl hover:bg-pink-500/20 transition-all shadow-[0_0_15px_rgba(255,117,195,0.2)]">
+                                <i class="ri-discord-fill mr-2 text-xl"></i> THAM GIA DISCORD NGAY <i
+                                    class="ri-arrow-right-line ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Cards -->
+                    <div class="md:col-span-5 flex flex-col gap-6">
+                        <!-- IP Card -->
+                        <div class="bg-[#131b26] border border-blue-500/30 p-8 rounded-2xl relative group overflow-hidden shadow-[0_0_20px_rgba(59,130,246,0.15)] flex-1 reveal-item"
+                            style="transition-delay: 100ms;">
+                            <div class="shimmer-effect"></div>
+                            <span class="cute-sparkle text-blue-400" style="right:12px;top:12px">✦</span>
+
+                            <div class="text-[11px] font-mono text-blue-400/60 tracking-[0.3em] uppercase mb-4">MÁY CHỦ
+                            </div>
+                            <div class="flex items-center gap-3 mb-8">
+                                <div
+                                    class="w-10 h-10 bg-blue-500/15 border border-blue-500/25 rounded-lg flex items-center justify-center">
+                                    <i class="ri-server-line text-lg text-blue-400"></i>
+                                </div>
+                                <h3 class="text-2xl font-black text-white uppercase tracking-wide">ĐỊA CHỈ IP</h3>
+                            </div>
+
+                            <div class="p-8 bg-[#0a0f16] border border-blue-500/20 rounded-xl text-center group cursor-pointer hover:border-blue-500/40 transition-colors"
+                                data-copy-ip="COOMING SOON">
+                                <div class="text-[10px] font-mono text-blue-400/60 tracking-[0.2em] uppercase mb-3">
+                                    FIVEM DIRECT CONNECT</div>
+                                <div class="text-2xl font-black text-blue-400 tracking-wider font-mono mb-3">COOMING
+                                    SOON</div>
+                                <div class="text-[10px] font-mono text-white/30 uppercase tracking-widest">F8 -> CONNECT
+                                    COOMING SOON</div>
+                            </div>
+                        </div>
+
+                        <!-- Status Card -->
+                        <div class="bg-[#1f1a14] border border-amber-500/30 p-6 rounded-2xl relative group overflow-hidden shadow-[0_0_20px_rgba(229,173,88,0.1)] reveal-item"
+                            style="transition-delay: 200ms;">
+                            <div class="shimmer-effect"></div>
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 bg-amber-500/15 border border-amber-500/25 rounded-xl flex items-center justify-center shrink-0">
+                                    <div
+                                        class="w-3 h-3 bg-amber-400 rounded-full animate-pulse shadow-[0_0_10px_rgba(229,173,88,0.8)]">
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white mb-1">Trạng thái Server</h4>
+                                    <p class="text-xs font-mono text-amber-400/70 tracking-widest uppercase">OPEN CHÍNH
+                                        THỨC - COOMING SOON</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Decorative Gems Section -->
+        <section class="py-10 relative overflow-hidden">
+            <div
+                class="absolute inset-0 pointer-events-none opacity-40 bg-[radial-gradient(circle_at_center,rgba(229,173,88,0.1),transparent_60%)]">
+            </div>
+            <div class="container mx-auto px-6 relative z-10 text-center flex justify-center reveal-item">
+                <div class="relative w-full max-w-4xl"
+                    style="mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);">
+                    <img src="/assets/images/" alt="Golden Town Precious Items"
+                        class="w-full h-auto mx-auto drop-shadow-[0_0_20px_rgba(229,173,88,0.3)] transition-transform duration-700 hover:scale-105"
+                        style="mix-blend-mode: screen; filter: contrast(1.15) brightness(1.2); pointer-events: none; user-select: none;">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-[#050309] border-t border-white/5 relative z-30 text-center">
+        <div class="container mx-auto px-6">
+            <p class="text-white/45 text-sm mb-3 tracking-wide">
+                © 2026 Golden Town RP. Tất cả các quyền được bảo lưu.
+            </p>
+            <p class="text-[11px] font-mono text-white/30 uppercase tracking-[0.18em] mb-2">
+                Được phát triển bởi Ban Quản Trị <span class="text-gold font-bold">Golden Town</span>
+            </p>
+            <p class="text-[10px] font-mono text-white/20 tracking-widest">
+                Made by Nguyễn Trí
+            </p>
+        </div>
+    </footer>
+
+    <!-- Core Scripts -->
+    <script src="/js/particles.js"></script>
+    <script src="/js/cursor.js"></script>
+    <script src="/js/animations.js"></script>
+    <script src="/js/team.js"></script>
+    <script src="/js/main.js"></script>
+    <!-- GSAP Scroll Animations -->
+    <script src="/js/gsap-scroll.js"></script>
+
+</body>
+
+</html>

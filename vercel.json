@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/admin/(.*)", "destination": "/api/index.js" },
+    { "source": "/luat-le", "destination": "/api/index.js" },
+    { "source": "/luat-le/(.*)", "destination": "/api/index.js" },
+    { "source": "/ban-nganh", "destination": "/api/index.js" },
+    { "source": "/gia-toc", "destination": "/api/index.js" },
+    { "source": "/vinh-danh", "destination": "/api/index.js" },
+    { "source": "/ao-top-top", "destination": "/api/index.js" },
+    { "source": "/(.*)", "destination": "/$1" }
+  ]
+}

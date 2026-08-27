@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="goldGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe678" />
+      <stop offset="50%" stop-color="#e5ad58" />
+      <stop offset="100%" stop-color="#b87b1c" />
+    </linearGradient>
+    <linearGradient id="purpleGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="100%" stop-color="#4facfe" />
+    </linearGradient>
+    <filter id="neonShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Outer Shield Frame -->
+  <polygon points="250,20 440,110 440,320 250,470 60,320 60,110" fill="#0c0915" stroke="url(#goldGlow)" stroke-width="8" filter="url(#neonShadow)"/>
+  
+  <!-- Inner Accents -->
+  <polygon points="250,45 415,128 415,307 250,440 85,307 85,128" fill="none" stroke="url(#cyanGlow)" stroke-width="2" opacity="0.6" />
+
+  <!-- Geometric Crown / GT Motif -->
+  <g transform="translate(0, -10)">
+    <!-- Crown Crest -->
+    <path d="M 160 190 L 210 230 L 250 140 L 290 230 L 340 190 L 320 280 L 180 280 Z" fill="url(#goldGlow)" />
+    
+    <!-- Central Gem -->
+    <polygon points="250,170 270,210 250,240 230,210" fill="#ffffff" />
+
+    <!-- 'GT' Monogram Wings -->
+    <path d="M 140 295 L 250 360 L 360 295 L 340 325 L 250 380 L 160 325 Z" fill="url(#purpleGlow)" />
+  </g>
+
+  <!-- Golden Stars -->
+  <polygon points="250,85 255,100 270,100 258,110 262,125 250,115 238,125 242,110 230,100 245,100" fill="url(#goldGlow)"/>
+</svg>
